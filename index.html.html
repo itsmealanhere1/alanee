@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        font-family: "Poppins", sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    .heart {
+        position: absolute;
+        color: rgba(255, 80, 120, 0.8);
+        font-size: 22px;
+        animation: floatUp 6s linear infinite;
+        user-select: none;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(100vh) scale(0.7); opacity: 0; }
+        20% { opacity: 1; }
+        100% { transform: translateY(-10vh) scale(1.4); opacity: 0; }
+    }
+
+    #box {
+        width: 90%;
+        max-width: 400px;
+        background: white;
+        border-radius: 15px;
+        padding: 30px 20px;
+        text-align: center;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        animation: fadeIn 0.7s ease;
+        z-index: 10;
+    }
+
+    p {
+        font-size: 18px;
+        margin-bottom: 25px;
+        animation: popIn 0.4s ease;
+    }
+
+    .small {
+        font-size: 13px;
+    }
+
+    button {
+        width: 120px;
+        padding: 12px;
+        margin: 10px;
+        border-radius: 25px;
+        border: none;
+        background: #ff6b81;
+        color: white;
+        font-size: 15px;
+        cursor: pointer;
+        transition: 0.3s;
+        animation: popIn 0.4s ease;
+    }
+
+    button:hover {
+        background: #ff4757;
+        transform: scale(1.08);
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popIn {
+        0% { transform: scale(0.8); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+</style>
+</head>
+
+<body>
+
+<div id="hearts"></div>
+
+<div id="box">
+    <p id="text">NINAK ARIYANO FLEMY?</p>
+    <button onclick="step1Yes()">YES</button>
+    <button onclick="step1No()">NO</button>
+</div>
+
+<script>
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+    heart.style.fontSize = (16 + Math.random() * 20) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+setInterval(createHeart, 600);
+
+function animateReplace(html) {
+    const box = document.getElementById("box");
+    box.style.animation = "fadeIn 0.6s ease";
+    box.innerHTML = html;
+}
+
+function step1Yes() {
+    animateReplace(`
+        <p>ARE YOU SERIOUS?</p>
+        <button onclick="step2Yes()">YES</button>
+        <button onclick="step2No()">NO</button>
+    `);
+}
+
+function step1No() {
+    animateReplace(`<p>OK THEN... BYE! 😅</p>`);
+}
+
+function step2Yes() {
+    animateReplace(`
+        <p>KANNADI EDUTH VECHO ALLEL KANNAN PATTULA?</p>
+        <button onclick="step3Yes()">YES</button>
+    `);
+}
+
+function step2No() {
+    animateReplace(`<p>OK THEN... BYE! 😅</p>`);
+}
+
+function step3Yes() {
+    animateReplace(`
+        <p class="small">ni verum azhukkeya korangi ninak oru snehom illa 😌</p>
+    `);
+}
+</script>
+
+</body>
+</html>
